@@ -9,7 +9,7 @@
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white">
   <img alt="Vanilla JS" src="https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge">
-  <img alt="Built in 3 hours" src="https://img.shields.io/badge/Built%20in-3%20hours-FF6B35?style=for-the-badge">
+  <img alt=" src="https://img.shields.io/badge/Built%20in-3%20hours-FF6B35?style=for-the-badge">
 </p>
 
 <p>
