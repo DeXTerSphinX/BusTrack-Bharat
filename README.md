@@ -18,7 +18,7 @@
 
 <!-- TODO: Swap this placeholder with a real demo screenshot or GIF. -->
 <p>
-  <img src="https://placehold.co/900x500?text=Demo+GIF+Coming+Soon" alt="Demo">
+
 </p>
 
 </div>
