@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routes | BusTrack Bharat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --accent: #4F46E5;
+      --accent-light: #EEF2FF;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .bus-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      font-size: 19px;
+    }
+
+    .logout-btn {
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--text-primary);
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .route-card {
+      width: 100%;
+      min-height: 156px;
+      display: grid;
+      align-content: space-between;
+      gap: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font: inherit;
+      padding: 22px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .route-card:hover {
+      border-color: #D6D3FF;
+      box-shadow: 0 8px 18px rgba(17, 24, 39, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .route-card:focus-visible {
+      outline: 4px solid var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .route-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .route-points {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stop-badge {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+    }
+
+    .state {
+      display: grid;
+      place-items: center;
+      min-height: 240px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 36px;
+      }
+
+      .topbar {
+        margin-bottom: 26px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bus-mark" aria-hidden="true">🚌</span>
+        <span>BusTrack Bharat</span>
+      </div>
+      <button class="logout-btn" id="logoutButton" type="button">Logout</button>
+    </header>
+
+    <section class="hero">
+      <h1 id="greeting">Good morning</h1>
+      <p class="subtitle">Choose a route to track live bus movement and arrival times.</p>
+    </section>
+
+    <section class="routes-grid" id="routesGrid" aria-live="polite"></section>
+    <section class="state" id="emptyState">Loading routes...</section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const token = localStorage.getItem("bustrack_token");
+    const greeting = document.getElementById("greeting");
+    const routesGrid = document.getElementById("routesGrid");
+    const emptyState = document.getElementById("emptyState");
+    const logoutButton = document.getElementById("logoutButton");
+
+    if (!token) {
+      window.location.href = "index.html";
+    }
+
+    function apiUrl(path) {
+      return `${window.API_BASE.replace(/\/$/, "")}${path}`;
+    }
+
+    function decodeJwt(tokenValue) {
+      try {
+        const payload = tokenValue.split(".")[1];
+        const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = normalized.padEnd(normalized.length + ((4 - normalized.length % 4) % 4), "=");
+        return JSON.parse(atob(padded));
+      } catch {
+        return {};
+      }
+    }
+
+    function timeGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) return "Good morning";
+      if (hour < 17) return "Good afternoon";
+      return "Good evening";
+    }
+
+    function setGreeting() {
+      const payload = decodeJwt(token);
+      const name = payload.name || payload.sub || "traveller";
+      greeting.textContent = `${timeGreeting()}, ${name}`;
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    async function fetchJson(path) {
+      const response = await fetch(apiUrl(path), {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      if (response.status === 401) {
+        logout();
+        return null;
+      }
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data?.detail || "Unable to load routes.");
+      }
+      return data;
+    }
+
+    function renderRoute(route) {
+      const card = document.createElement("button");
+      card.className = "route-card";
+      card.type = "button";
+      card.innerHTML = `
+        <div>
+          <p class="route-name">${route.name}</p>
+          <div class="route-points">
+            <span>${route.start_point}</span>
+            <span class="arrow">→</span>
+            <span>${route.end_point}</span>
+          </div>
+        </div>
+        <span class="stop-badge">${route.stop_count} stops</span>
+      `;
+      card.addEventListener("click", () => {
+        localStorage.setItem("selected_route_id", String(route.id));
+        localStorage.setItem("selected_route_name", route.name);
+        window.location.href = "tracking.html";
+      });
+      routesGrid.appendChild(card);
+    }
+
+    async function loadRoutes() {
+      try {
+        const routes = await fetchJson("/routes");
+        if (!routes || routes.length === 0) {
+          emptyState.textContent = "No routes are available right now.";
+          return;
+        }
+
+        const routesWithCounts = await Promise.all(
+          routes.map(async (route) => {
+            const stops = await fetchJson(`/routes/${route.id}/stops`);
+            return {
+              ...route,
+              stop_count: Array.isArray(stops) ? stops.length : 0
+            };
+          })
+        );
+
+        emptyState.style.display = "none";
+        routesWithCounts.forEach(renderRoute);
+      } catch (error) {
+        routesGrid.innerHTML = "";
+        emptyState.textContent = error.message || "Unable to load routes.";
+      }
+    }
+
+    logoutButton.addEventListener("click", logout);
+    setGreeting();
+    loadRoutes();
+  </script>
+</body>
+</html>
